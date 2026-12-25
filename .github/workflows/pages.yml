@@ -18,7 +18,7 @@ jobs:
       url: ${{ steps.d.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - run: mkdir _site && unzip -q site.zip -d _site
+      - run: mkdir _site && for z in *.zip; do unzip -qo $z -d _site; done
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
       - id: d
